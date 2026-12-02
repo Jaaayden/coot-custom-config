@@ -49,6 +49,7 @@ cp coot_z_shortcuts.py ~/.coot-preferences/
 ## 工具栏按钮
 
 - **Measure distance**（距离测量）
+- **Merge Molecules**（合并分子对话框）
 - **Ramachandran Plot**（一键打开拉氏图）
 - **Rotamer Analysis**（一键打开侧链构象分析图）
 - **Density Fit**（一键打开密度拟合分析图）

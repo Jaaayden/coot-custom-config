@@ -49,6 +49,7 @@ Restart Coot for changes to take effect.
 ## Toolbar Buttons
 
 - **Measure distance**
+- **Merge Molecules** (open Merge Molecules dialog)
 - **Ramachandran Plot** (one-click for active/first model)
 - **Rotamer Analysis** (one-click for active/first model)
 - **Density Fit** (one-click for active/first model)

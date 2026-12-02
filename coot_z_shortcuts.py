@@ -54,6 +54,8 @@ add_module_carbohydrate_gui()
 # ##############################################################################
 
 coot_toolbar_button("Measure distance", "do_distance_define()", icon_name="geom.svg")
+coot_toolbar_button("Merge Molecules", lambda: _tkb_open_merge_molecules(),
+                    icon_name="merge-molecules.svg", tooltip="Open Merge Molecules dialog")
 coot_toolbar_button("Ramachandran Plot", lambda: _tkb_open_rama_plot(),
                     icon_name="ramachandran.png", tooltip="Open Ramachandran Plot for active model")
 coot_toolbar_button("Rotamer Analysis", lambda: _tkb_open_rotamer_analysis(),
@@ -228,6 +230,28 @@ def _tkb_open_rotamer_analysis():
         rotamer_graphs(imol)
 
 
+def _tkb_menu_item_text(item):
+    if hasattr(item, "get_label"):
+        return item.get_label() or ""
+    children = item.get_children()
+    if children and hasattr(children[0], "get_text"):
+        return children[0].get_text() or ""
+    return ""
+
+
+def _tkb_open_merge_molecules():
+    """Open Calculate -> Merge Molecules dialog."""
+    menu = coot_menubar_menu("Calculate")
+    if not menu:
+        add_status_bar_text("Calculate menu not found")
+        return
+    for item in menu.get_children():
+        if "merge molecules" in _tkb_menu_item_text(item).lower():
+            item.activate()
+            return
+    add_status_bar_text("Merge Molecules menu item not found")
+
+
 def _tkb_open_density_fit():
     """Open Density Fit Analysis graph for the active (or first loaded) model."""
     imol = _tkb_get_active_or_first_mol()
@@ -237,27 +261,19 @@ def _tkb_open_density_fit():
         info_dialog("Must set the refinement/density map first")
         return
 
-    def _item_text(item):
-        if hasattr(item, "get_label"):
-            return item.get_label() or ""
-        children = item.get_children()
-        if children and hasattr(children[0], "get_text"):
-            return children[0].get_text() or ""
-        return ""
-
     menu = coot_menubar_menu("Validate")
     if not menu:
         add_status_bar_text("Validate menu not found")
         return
     for item in menu.get_children():
-        if "density fit" in _item_text(item).lower():
+        if "density fit" in _tkb_menu_item_text(item).lower():
             item.activate()
             sub = item.get_submenu()
             if sub:
                 children = sub.get_children()
                 target = None
                 for sub_item in children:
-                    if _item_text(sub_item).startswith(str(imol) + " "):
+                    if _tkb_menu_item_text(sub_item).startswith(str(imol) + " "):
                         target = sub_item
                         break
                 if target is None and children:
