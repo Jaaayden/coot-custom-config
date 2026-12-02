@@ -233,12 +233,27 @@ def _tkb_open_rotamer_analysis():
 
 
 def _tkb_menu_item_text(item):
+    txt = ""
     if hasattr(item, "get_label"):
-        return item.get_label() or ""
-    children = item.get_children()
-    if children and hasattr(children[0], "get_text"):
-        return children[0].get_text() or ""
-    return ""
+        txt = item.get_label() or ""
+    if not txt:
+        children = item.get_children()
+        if children and hasattr(children[0], "get_text"):
+            txt = children[0].get_text() or ""
+    return txt.replace("_", "")
+
+
+def _tkb_find_and_activate_menu(menu, target_lower):
+    if not menu:
+        return False
+    for item in menu.get_children():
+        if target_lower in _tkb_menu_item_text(item).lower():
+            item.activate()
+            return True
+        sub = item.get_submenu() if hasattr(item, "get_submenu") else None
+        if sub and _tkb_find_and_activate_menu(sub, target_lower):
+            return True
+    return False
 
 
 def _tkb_delete_hydrogens():
@@ -250,15 +265,12 @@ def _tkb_delete_hydrogens():
 
 
 def _tkb_open_merge_molecules():
-    """Open Calculate -> Merge Molecules dialog."""
-    menu = coot_menubar_menu("Calculate")
-    if not menu:
-        add_status_bar_text("Calculate menu not found")
+    """Open Edit -> Merge Molecules dialog."""
+    import coot_python
+    if _tkb_find_and_activate_menu(coot_menubar_menu("Edit"), "merge molecules"):
         return
-    for item in menu.get_children():
-        if "merge molecules" in _tkb_menu_item_text(item).lower():
-            item.activate()
-            return
+    if _tkb_find_and_activate_menu(coot_python.main_menubar(), "merge molecules"):
+        return
     add_status_bar_text("Merge Molecules menu item not found")
 
 
