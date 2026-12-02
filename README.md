@@ -50,6 +50,7 @@ Restart Coot for changes to take effect.
 
 - **Measure distance**
 - **Merge Molecules** (open Merge Molecules dialog)
+- **Delete Hydrogens** (delete all hydrogen atoms from active/first model)
 - **Ramachandran Plot** (one-click for active/first model)
 - **Rotamer Analysis** (one-click for active/first model)
 - **Density Fit** (one-click for active/first model)

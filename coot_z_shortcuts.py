@@ -56,6 +56,8 @@ add_module_carbohydrate_gui()
 coot_toolbar_button("Measure distance", "do_distance_define()", icon_name="geom.svg")
 coot_toolbar_button("Merge Molecules", lambda: _tkb_open_merge_molecules(),
                     icon_name="merge-molecules.svg", tooltip="Open Merge Molecules dialog")
+coot_toolbar_button("Delete Hydrogens", lambda: _tkb_delete_hydrogens(),
+                    icon_name="Trash-hydrogens-Andy_Trash_Can.svg", tooltip="Delete all hydrogen atoms from active model")
 coot_toolbar_button("Ramachandran Plot", lambda: _tkb_open_rama_plot(),
                     icon_name="ramachandran.png", tooltip="Open Ramachandran Plot for active model")
 coot_toolbar_button("Rotamer Analysis", lambda: _tkb_open_rotamer_analysis(),
@@ -237,6 +239,14 @@ def _tkb_menu_item_text(item):
     if children and hasattr(children[0], "get_text"):
         return children[0].get_text() or ""
     return ""
+
+
+def _tkb_delete_hydrogens():
+    """Delete all hydrogen atoms from the active (or first loaded) model."""
+    imol = _tkb_get_active_or_first_mol()
+    if imol is not None:
+        delete_hydrogens(imol)
+        add_status_bar_text("Deleted hydrogens from molecule {0}".format(imol))
 
 
 def _tkb_open_merge_molecules():
