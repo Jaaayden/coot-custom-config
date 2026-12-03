@@ -82,7 +82,7 @@ def _add_key_binding_force(name, key, thunk):
 
 
 # === [4.1] File & View ===
-add_key_binding("Save and overwrite active model", "Q", lambda: quicksave_active())
+add_key_binding("Save active model with sequence number", "Q", lambda: quicksave_active())
 add_key_binding("Go To Blob",                      "g", lambda: blob_under_pointer_to_screen_centre())
 add_key_binding("Toggle Residue Environment",      "e", lambda: _tkb_toggle_environment_distances())
 add_key_binding("Sequence View",                   "v", lambda: _tkb_sequence_view())
@@ -108,9 +108,9 @@ add_key_binding("Delete Sidechain",                "K", lambda: _tkb_delete_side
 # ##############################################################################
 
 def quicksave_active():
-    """Backup the active model file (.bak) and overwrite it with current coordinates."""
+    """Save the active model to a new sequentially numbered file without overwriting."""
     import os
-    import shutil
+    import re
     mol_id = _tkb_get_active_or_first_mol()
     if mol_id is None:
         return
@@ -118,15 +118,21 @@ def quicksave_active():
     if not filename:
         add_status_bar_text("Active model has no file path")
         return
-    filename_bak = filename + ".bak"
-    if os.path.isfile(filename):
-        shutil.copy(filename, filename_bak)
-    save_coordinates(mol_id, filename)
-    info_dialog(
-        "Saved {filename} (molecule {mol_id}). \n"
-        " If this was an accident, you can find a backup of the original file here: \n"
-        " {filename_bak}".format(filename=filename, mol_id=mol_id, filename_bak=filename_bak)
-    )
+    root, ext = os.path.splitext(filename)
+    match = re.match(r"^(.*)_(\d{3})$", root)
+    if match:
+        base, idx = match.group(1), int(match.group(2)) + 1
+    else:
+        base, idx = root, 1
+    while True:
+        new_filename = "{0}_{1:03d}{2}".format(base, idx, ext)
+        if not os.path.exists(new_filename):
+            break
+        idx += 1
+    save_coordinates(mol_id, new_filename)
+    add_status_bar_text("Saved {0} (molecule {1})".format(new_filename, mol_id))
+    print("Quicksaved molecule {0} to {1}".format(mol_id, new_filename))
+    info_dialog("Saved {0} (molecule {1}).".format(new_filename, mol_id))
 
 
 def refine_residues_click():

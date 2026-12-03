@@ -22,7 +22,7 @@ cp coot_z_shortcuts.py ~/.coot-preferences/
 ### 文件与视图
 | 按键 | 功能 |
 | :--- | :--- |
-| `Q` | 备份原文件（`.bak`）并覆盖保存当前模型 |
+| `Q` | 按序号另存当前模型为新文件（`_001`、`_002`……），不覆盖原文件 |
 | `g` | 跳转到未解释密度团（Go to Blob） |
 | `e` | 开关残基环境氢键显示（Show Residue Environment） |
 | `v` | 打开当前模型的序列视图（Sequence View） |

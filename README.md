@@ -22,7 +22,7 @@ Restart Coot for changes to take effect.
 ### File & View
 | Key | Action |
 | :--- | :--- |
-| `Q` | Backup (`.bak`) and overwrite active model |
+| `Q` | Save active model to a new sequentially numbered file (`_001`, `_002`, ...) |
 | `g` | Go to blob |
 | `e` | Toggle Show Residue Environment (H-bonds) |
 | `v` | Open Sequence View for active model |
